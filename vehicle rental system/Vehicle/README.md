@@ -25,11 +25,35 @@ A Django web application for renting cars, bikes and trucks by the day, with sep
 Python, Django, MySQL, Django ORM, HTML, CSS
 
 ## Screenshots
+<img width="1920" height="1080" alt="01-home" src="https://github.com/user-attachments/assets/a08d9bec-82ec-4746-a78b-e8633398499c" />
 
-![Home page](screenshots/01-home.png)
-![Available vehicles](screenshots/02-vehicles.png)
-![My rentals](screenshots/04-my-rentals.png)
-![Staff dashboard](screenshots/05-dashboard.png)
+<img width="1920" height="1080" alt="02-home" src="https://github.com/user-attachments/assets/4fe14366-4c5d-4ee7-8563-e0380e7be2cb" />
+
+<img width="1920" height="1080" alt="03-customer_registration" src="https://github.com/user-attachments/assets/08e88070-80b0-4bb4-87c6-0b16c9b4e12c" />
+
+<img width="1920" height="1080" alt="04-customer_login" src="https://github.com/user-attachments/assets/de393a14-ca31-4dd3-8dde-ce42b4f092bb" />
+
+<img width="1920" height="1080" alt="05-available_vehicles" src="https://github.com/user-attachments/assets/7087c767-223a-44bc-a715-f19f302e2947" />
+
+<img width="1920" height="1080" alt="06-availabe_vehicles" src="https://github.com/user-attachments/assets/903965b3-18cc-4922-9e40-80129e395da8" />
+
+<img width="1920" height="1080" alt="07-all_vehicles" src="https://github.com/user-attachments/assets/1d975fb9-f147-48d9-bb32-6d5519767783" />
+
+<img width="1920" height="1080" alt="08-rent_vehicle" src="https://github.com/user-attachments/assets/ef92a5df-608c-4572-b2f2-958286489b0b" />
+
+<img width="1920" height="1080" alt="09-customer_rented_vehicles" src="https://github.com/user-attachments/assets/0b31bd80-d694-4fa6-87db-e91c43422b3e" />
+
+<img width="1920" height="1080" alt="10-staff_login" src="https://github.com/user-attachments/assets/c446c572-d77d-4ded-8313-f9e1a5b89422" />
+
+<img width="1920" height="1080" alt="11-add_vehicle" src="https://github.com/user-attachments/assets/353cc3ca-bfcd-4c31-8c44-9776b46b9a57" />
+
+<img width="1920" height="1080" alt="12-all_vehicles" src="https://github.com/user-attachments/assets/29427e9a-2beb-4a0e-bf26-0c8cfead0706" />
+
+<img width="1920" height="1080" alt="13-all_customers" src="https://github.com/user-attachments/assets/c6158f6c-6640-4589-919c-542c85d7a626" />
+
+<img width="1920" height="1080" alt="14-dashboard" src="https://github.com/user-attachments/assets/27c8f8f2-213b-4dc9-b1a2-918d5b003cfe" />
+
+
 
 ## How to Run Locally
 
