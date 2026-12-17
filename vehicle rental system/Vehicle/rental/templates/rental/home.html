@@ -1,0 +1,24 @@
+{% extends "rental/base.html" %}
+{% load static %}
+{% block content %}
+<section class="hero">
+  <div class="hero-in">
+    <h1>Hit the road with the <em>right ride</em></h1>
+    <p>Rent a car, bike or truck by the day. Register once, pick a vehicle and return it from your rentals page.</p>
+    <p><a class="btn" href="{% url 'register' %}">Create an account</a> <a class="btn dark" href="{% url 'login' %}">Customer login</a></p>
+  </div>
+</section>
+
+<h2>Choose your ride</h2>
+<div class="grid">
+  <a class="tile" style="background-image:url('{% static 'rental/img/car.jpg' %}')" href="{% url 'vehicles' %}?type=Car"><div>Cars</div></a>
+  <a class="tile" style="background-image:url('{% static 'rental/img/bike.jpg' %}')" href="{% url 'vehicles' %}?type=Bike"><div>Bikes</div></a>
+  <a class="tile" style="background-image:url('{% static 'rental/img/truck.jpg' %}')" href="{% url 'vehicles' %}?type=Truck"><div>Trucks</div></a>
+</div>
+
+<div class="features">
+  <div class="panel feat"><div class="ic">📝</div><h3>1. Register</h3><p class="muted">Create your account in under a minute.</p></div>
+  <div class="panel feat"><div class="ic">🔑</div><h3>2. Pick a vehicle</h3><p class="muted">Browse what is available right now.</p></div>
+  <div class="panel feat"><div class="ic">✅</div><h3>3. Return easily</h3><p class="muted">Return it from your rentals page.</p></div>
+</div>
+{% endblock %}

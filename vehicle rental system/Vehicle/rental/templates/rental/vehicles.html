@@ -1,0 +1,28 @@
+{% extends "rental/base.html" %}
+{% load static %}
+{% block content %}
+<h1>Available vehicles</h1>
+<div class="filters">
+  <a href="{% url 'vehicles' %}" class="{% if not selected %}on{% endif %}">All</a>
+  {% for t in types %}<a href="?type={{ t }}" class="{% if selected == t %}on{% endif %}">{{ t }}</a>{% endfor %}
+</div>
+<div class="grid">
+  {% for v in vehicles %}
+  <div class="vcard">
+    <div class="vimg" style="background-image:url('{% if v.vtype == 'Car' %}{% static 'rental/img/car.jpg' %}{% elif v.vtype == 'Bike' %}{% static 'rental/img/bike.jpg' %}{% elif v.vtype == 'Truck' %}{% static 'rental/img/truck.jpg' %}{% else %}{% static 'rental/img/car.jpg' %}{% endif %}')">
+      <span class="vbadge">{{ v.vtype }}</span>
+    </div>
+    <div class="vbody">
+      <h3>{{ v.brand }}</h3>
+      <div class="specs"><span>🎨 {{ v.color }}</span><span>ID {{ v.vehicle_id }}</span></div>
+      <div class="vfoot">
+        <span class="price">₹{{ v.price_per_day }}<small> /day</small></span>
+        <a class="btn small" href="{% url 'rent' v.pk %}">Rent now</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p class="muted">No vehicles are available{% if selected %} in this category{% endif %} right now.</p>
+  {% endfor %}
+</div>
+{% endblock %}

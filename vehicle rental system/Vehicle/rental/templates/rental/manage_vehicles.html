@@ -1,0 +1,17 @@
+{% extends "rental/base.html" %}
+{% block content %}
+<h1>Vehicles</h1>
+<p><a class="btn" href="{% url 'add_vehicle' %}">Add vehicle</a></p>
+<div class="scroll"><table>
+  <tr><th>ID</th><th>Brand</th><th>Type</th><th>Color</th><th>Price/day</th><th>Status</th><th>Rented by</th><th>Days</th><th>Total</th><th></th></tr>
+  {% for v in vehicles %}{% with r=v.current_rental %}
+  <tr><td>{{ v.vehicle_id }}</td><td>{{ v.brand }}</td><td>{{ v.vtype }}</td><td>{{ v.color }}</td><td>{{ v.price_per_day }}</td>
+      <td><span class="tag {{ v.status }}">{{ v.status }}</span></td>
+      <td>{% if r %}{{ r.customer.customer_id }} {{ r.customer.name }}{% else %}-{% endif %}</td>
+      <td>{{ r.days|default:"-" }}</td><td>{{ r.total_cost|default:"-" }}</td>
+      <td><a class="btn danger small" href="{% url 'delete_vehicle' v.pk %}">Delete</a></td></tr>
+  {% endwith %}{% empty %}
+  <tr><td colspan="10" class="muted">No vehicles yet. Add the first one.</td></tr>
+  {% endfor %}
+</table></div>
+{% endblock %}

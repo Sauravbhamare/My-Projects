@@ -1,0 +1,15 @@
+{% extends "rental/base.html" %}
+{% block content %}
+<h1>My rentals</h1>
+<div class="scroll"><table>
+  <tr><th>Vehicle</th><th>Days</th><th>Total</th><th>Rented on</th><th>Status</th><th></th></tr>
+  {% for r in rentals %}
+  <tr><td>{{ r.vehicle.vehicle_id }} {{ r.vehicle.brand }} ({{ r.vehicle.vtype }})</td><td>{{ r.days }}</td><td>{{ r.total_cost }}</td>
+      <td>{{ r.rented_at|date:"d M Y" }}</td>
+      <td>{% if r.is_active %}<span class="tag Rented">With you</span>{% else %}Returned {{ r.returned_at|date:"d M Y" }}{% endif %}</td>
+      <td>{% if r.is_active %}<form class="inline" method="post" action="{% url 'return_vehicle' r.pk %}">{% csrf_token %}<button class="btn small">Return</button></form>{% endif %}</td></tr>
+  {% empty %}
+  <tr><td colspan="6" class="muted">You have not rented anything yet. <a href="{% url 'vehicles' %}">Browse available vehicles</a>.</td></tr>
+  {% endfor %}
+</table></div>
+{% endblock %}

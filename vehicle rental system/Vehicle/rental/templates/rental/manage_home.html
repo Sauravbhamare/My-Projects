@@ -1,0 +1,10 @@
+{% extends "rental/base.html" %}
+{% block content %}
+<h1>Dashboard</h1>
+<div class="stats">
+  <div class="panel"><b>{{ vehicle_count }}</b>Vehicles</div>
+  <div class="panel"><b>{{ rented_count }}</b>Currently rented</div>
+  <div class="panel"><b>{{ customer_count }}</b>Customers</div>
+</div>
+<p><a class="btn" href="{% url 'add_vehicle' %}">Add vehicle</a> <a class="btn dark" href="{% url 'manage_vehicles' %}">View vehicles</a> <a class="btn dark" href="{% url 'manage_customers' %}">View customers</a></p>
+{% endblock %}

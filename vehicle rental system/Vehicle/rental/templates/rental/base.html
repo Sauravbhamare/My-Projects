@@ -1,0 +1,128 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}RentWheels - Vehicle Rental System{% endblock %}</title>
+
+<style>
+:root{--ink:#0f172a;--paper:#f1f5f9;--card:#fff;--signal:#f5b700;--slate:#64748b;--line:#e2e8f0;--ok:#15803d;--bad:#b91c1c;--radius:14px;--shadow:0 6px 20px rgba(15,23,42,.10)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;
+ background:linear-gradient(rgba(241,245,249,.7),rgba(241,245,249,.7)),url("{% static 'rental/img/bg.jpg' %}") center/cover fixed no-repeat,#f1f5f9}
+header{background:rgba(15,23,42,.97);position:sticky;top:0;z-index:10;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.bar{max-width:1150px;margin:auto;padding:.85rem 1rem;display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;align-items:center}
+.brand{display:flex;align-items:center;gap:.65rem;margin-right:auto;text-decoration:none}
+.logo{width:42px;height:42px;flex:none}
+.brand-text{display:flex;flex-direction:column;line-height:1}
+.brand-name{color:#fff;font-weight:800;font-size:1.5rem;letter-spacing:-.5px}
+.brand-name b{color:var(--signal)}
+.brand-sub{color:#94a3b8;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;margin-top:.3rem;font-weight:600}
+@media(max-width:520px){.brand-sub{display:none}}
+.bar a,.bar button{color:#cbd5e1;text-decoration:none;font:inherit;background:none;border:0;cursor:pointer;padding:.2rem 0}
+.bar a:hover,.bar button:hover{color:var(--signal)}
+main{max-width:1150px;width:100%;margin:auto;padding:1.8rem 1rem 3rem;flex:1}
+h1{font-size:1.8rem;margin:.2rem 0 1rem;letter-spacing:-.3px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;box-shadow:var(--shadow)}
+.narrow{max-width:440px;margin:1.5rem auto;border-top:5px solid var(--signal)}
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+th,td{text-align:left;padding:.75rem .95rem;border-bottom:1px solid var(--line);font-size:.95rem}
+th{background:#f8fafc;color:var(--slate);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+tr:last-child td{border-bottom:0}
+tr:hover td{background:#fafcff}
+.scroll{overflow-x:auto}
+.btn{display:inline-block;background:var(--signal);color:var(--ink);border:0;border-radius:10px;padding:.6rem 1.2rem;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(245,183,0,.4)}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.danger{background:var(--bad);color:#fff}
+.btn.small{padding:.32rem .85rem;font-size:.9rem}
+.tag{padding:.15rem .65rem;border-radius:999px;font-size:.8rem;font-weight:600}
+.tag.Available{background:#dcfce7;color:var(--ok)}.tag.Rented{background:#fee2e2;color:var(--bad)}
+.msg{padding:.75rem 1rem;border-radius:10px;margin-bottom:.8rem;border-left:4px solid var(--slate);background:#fff;box-shadow:var(--shadow)}
+.msg.success{border-color:var(--ok)}.msg.error{border-color:var(--bad)}
+label{display:block;font-weight:600;margin:.9rem 0 .25rem}
+input,select{width:100%;padding:.65rem .75rem;border:1px solid #cbd5e1;border-radius:10px;font:inherit;background:#fff}
+input:focus,select:focus,.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--signal);outline-offset:1px}
+.errorlist{color:var(--bad);margin:.2rem 0;padding-left:1.1rem;font-size:.9rem}
+.helptext{color:var(--slate);font-size:.85rem}
+.stats{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.stats .panel{flex:1;min-width:170px;border-top:4px solid var(--signal)}.stats b{font-size:2.3rem;display:block}
+.filters{display:flex;gap:.5rem;margin-bottom:1.2rem;flex-wrap:wrap}
+.filters a{padding:.38rem 1.1rem;border:1px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600}
+.filters a:hover{background:#e2e8f0}
+.filters a.on{background:var(--ink);color:#fff}
+.muted{color:var(--slate)}
+form.inline{display:inline}
+
+/* hero */
+.hero{position:relative;border-radius:20px;overflow:hidden;min-height:430px;display:flex;align-items:center;color:#fff;margin-bottom:2rem;
+ background:linear-gradient(90deg,rgba(15,23,42,.88) 0%,rgba(15,23,42,.45) 60%,rgba(15,23,42,.15) 100%),url("{% static 'rental/img/hero.jpg' %}") center/cover,#1e3a5f}
+.hero-in{padding:2.5rem;max-width:600px}
+.hero h1{font-size:2.8rem;line-height:1.12;margin:0 0 .8rem}
+.hero h1 em{font-style:normal;color:var(--signal)}
+.hero p{color:#e2e8f0;font-size:1.1rem}
+.hero .btn.dark{background:#fff;color:var(--ink)}
+
+/* vehicle cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.3rem}
+.vcard{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s;border:1px solid var(--line)}
+.vcard:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(15,23,42,.18)}
+.vimg{height:170px;background-size:cover;background-position:center;background-color:#cbd5e1;position:relative}
+.vbadge{position:absolute;top:.7rem;left:.7rem;background:var(--ink);color:#fff;font-size:.75rem;font-weight:700;padding:.2rem .7rem;border-radius:999px}
+.vbody{padding:1.1rem 1.2rem 1.2rem}
+.vbody h3{margin:0 0 .2rem;font-size:1.2rem}
+.specs{display:flex;gap:.5rem;flex-wrap:wrap;margin:.6rem 0}
+.specs span{background:#f1f5f9;border-radius:8px;padding:.15rem .6rem;font-size:.82rem;color:var(--slate)}
+.vfoot{display:flex;justify-content:space-between;align-items:center;margin-top:.8rem;padding-top:.8rem;border-top:1px solid var(--line)}
+.price{font-weight:800;font-size:1.35rem}.price small{font-weight:400;font-size:.85rem;color:var(--slate)}
+
+/* category tiles + features */
+.tile{position:relative;height:200px;border-radius:var(--radius);overflow:hidden;color:#fff;display:flex;align-items:flex-end;text-decoration:none;box-shadow:var(--shadow);background-size:cover;background-position:center;transition:transform .2s}
+.tile:hover{transform:scale(1.03)}
+.tile div{width:100%;padding:1rem 1.2rem;background:linear-gradient(transparent,rgba(15,23,42,.85));font-weight:700;font-size:1.2rem}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;margin:2rem 0}
+.feat{text-align:center;padding:1.5rem 1rem}
+.feat .ic{font-size:2.2rem}
+h2{font-size:1.5rem;margin:2rem 0 1rem}
+
+footer{background:var(--ink);color:#94a3b8;text-align:center;padding:1.4rem 1rem;font-size:.9rem;border-top:4px solid var(--signal)}
+</style>
+</head>
+<body>
+<header><nav class="bar">
+  <a class="brand" href="{% url 'home' %}">
+  <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+    <circle cx="24" cy="24" r="22" fill="#f5b700"/>
+    <circle cx="24" cy="24" r="14" fill="none" stroke="#0f172a" stroke-width="3"/>
+    <circle cx="24" cy="24" r="3.5" fill="#0f172a"/>
+    <path d="M24 10v7M24 31v7M10 24h7M31 24h7M14.1 14.1l5 5M28.9 28.9l5 5M33.9 14.1l-5 5M19.1 28.9l-5 5" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+  </svg>
+  <span class="brand-text">
+    <span class="brand-name">Rent<b>Wheels</b></span>
+    <span class="brand-sub">Vehicle Rental System</span>
+  </span>
+</a>
+  {% if user.is_staff %}
+    <a href="{% url 'manage_home' %}">Dashboard</a>
+    <a href="{% url 'manage_vehicles' %}">Vehicles</a>
+    <a href="{% url 'manage_customers' %}">Customers</a>
+    <form class="inline" method="post" action="{% url 'staff_logout' %}">{% csrf_token %}<button>Log out</button></form>
+  {% elif request.session.customer_pk %}
+    <a href="{% url 'vehicles' %}">Available vehicles</a>
+    <a href="{% url 'my_rentals' %}">My rentals</a>
+    <form class="inline" method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Log out ({{ request.session.customer_name }})</button></form>
+  {% else %}
+    <a href="{% url 'login' %}">Customer login</a>
+    <a href="{% url 'register' %}">Register</a>
+    <a href="{% url 'staff_login' %}">Staff</a>
+  {% endif %}
+</nav></header>
+
+<main>
+  {% for m in messages %}<div class="msg {{ m.tags }}">{{ m }}</div>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+<footer>&copy; RentWheels &middot; Cars, bikes and trucks by the day</footer>
+</body>
+</html>

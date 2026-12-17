@@ -1,0 +1,10 @@
+{% extends "rental/base.html" %}
+{% block content %}
+<div class="panel narrow">
+  <h1>{{ title }}</h1>
+  <form method="post" novalidate>{% csrf_token %}
+    {{ form.as_div }}
+    <p><button class="btn" type="submit">{{ button }}</button></p>
+  </form>
+</div>
+{% endblock %}
